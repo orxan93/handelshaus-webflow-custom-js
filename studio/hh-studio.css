@@ -1,0 +1,33 @@
+/* Background layers for the two opt-in Studio sections. */
+[data-hh-studio="sun"], [data-hh-studio="nebula"] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+[data-hh-studio="sun"] {
+  background: radial-gradient(70% 80% at 66% 52%, #1E4067 0%, #16324F 38%, #0F2136 72%, #0B1828 100%);
+}
+[data-hh-studio="sun"]::before, [data-hh-studio="sun"]::after, .hh-studio-layer {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+}
+[data-hh-studio="sun"]::before {
+  content: ""; background: url("studio-d.webp") center / cover no-repeat;
+}
+[data-hh-studio="sun"]::after {
+  content: ""; background: linear-gradient(90deg,rgba(13,28,46,.72) 0%,rgba(13,28,46,.55) 28%,rgba(13,28,46,.22) 44%,rgba(13,28,46,0) 58%);
+}
+/* After the poster and canvases, before content, even when the layer is prepended. */
+.hh-studio-layer canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+[data-hh-studio="sun"] > .hh-studio-layer { isolation: auto; z-index:auto; }
+[data-hh-studio="sun"] > .hh-studio-layer canvas { mix-blend-mode:screen; z-index:-1; }
+[data-hh-studio="sun"]:not(.hh-studio-live) canvas,
+[data-hh-studio="nebula"]:not(.hh-studio-live) canvas { visibility:hidden; }
+@media (prefers-reduced-motion:no-preference) {
+  [data-hh-studio="sun"].hh-studio-live::before { visibility:hidden; }
+}
+@media (prefers-reduced-motion:reduce) { [data-hh-studio="sun"] > .hh-studio-layer {display:none;} }
+@media (max-width:900px) {
+  [data-hh-studio="sun"]::before {background-image:url("studio-m.webp");}
+  [data-hh-studio="sun"]::after {background:linear-gradient(0deg,rgba(13,28,46,.6) 0%,rgba(13,28,46,.35) 55%,rgba(13,28,46,0) 72%);}
+}
+[data-hh-studio="nebula"] { background:#0D1E33; }
