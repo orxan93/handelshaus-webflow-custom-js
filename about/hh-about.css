@@ -1,0 +1,32 @@
+
+[data-hh-map]{display:block;width:100%;aspect-ratio:16/10;background-position:center;background-size:contain;background-repeat:no-repeat;pointer-events:none}
+[data-hh-about="hero"]{position:relative;isolation:isolate;background:#0f2136;overflow:hidden}
+[data-hh-about="galaxy"],[data-hh-about="hero"]>.hh-about-shade{position:absolute;inset:0;z-index:-2;pointer-events:none}
+[data-hh-about="galaxy"]{background:#0f2136 url(company-d.webp) center/cover no-repeat}
+@media(max-width:1000px){[data-hh-about="galaxy"]{background-image:url(company-m.webp)}}
+[data-hh-about="hero"]>.hh-about-shade{z-index:-1}
+[data-hh-about="stars"]{position:relative;width:100%;max-width:600px;aspect-ratio:900/760;background:url(stars.png) center/contain no-repeat;pointer-events:none}
+[data-hh-about="stars"].hh-about-ready{background-image:none}
+[data-hh-about="galaxy"]>canvas,[data-hh-about="stars"]>canvas,.hh-about-fade{position:absolute;inset:0;display:block;width:100%;height:100%;visibility:hidden}
+[data-hh-about].hh-about-ready>canvas,.hh-about-ready>.hh-about-fade{visibility:visible}
+.hh-about-fade{background:#0f2136}
+  [data-hh-about="hero"]>.hh-about-shade{background:
+      radial-gradient(46% 50% at 71% 38%,rgba(15,33,54,0) 0%,rgba(15,33,54,0) 70%,rgba(15,33,54,.06) 88%,rgba(15,33,54,.12) 100%),
+      linear-gradient(90deg,rgba(15,33,54,.94) 0%,rgba(15,33,54,.78) 22%,rgba(15,33,54,.38) 36%,rgba(15,33,54,0) 46%),
+      linear-gradient(180deg,rgba(15,33,54,.45) 0%,rgba(15,33,54,0) 20%,rgba(15,33,54,0) 76%,rgba(15,33,54,1) 100%)}
+  /* подсинивание: navy2 в режиме screen поднимает чёрный космос в синеву бренда (чёрное → navy2),
+     поверх — шампань-свечение у ядра, как ::after на главной */
+  [data-hh-about="hero"]>.hh-about-shade::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+    background:
+      radial-gradient(36% 32% at 71% 37%,rgba(226,200,146,.14) 0%,rgba(226,200,146,.06) 45%,rgba(226,200,146,0) 80%),
+      linear-gradient(180deg,rgba(22,50,79,.42) 0%,rgba(22,50,79,.32) 60%,rgba(22,50,79,.22) 100%)}
+  @media(max-width:1000px){[data-hh-about="hero"]>.hh-about-shade{background:linear-gradient(180deg,rgba(15,33,54,.1) 0%,rgba(15,33,54,.3) 30%,rgba(15,33,54,.7) 62%,rgba(15,33,54,1) 100%)}}
+
+[data-hh-map="knowledge"]{background-image:url(knowledge.svg)}
+@media (prefers-reduced-motion:reduce){[data-hh-map="knowledge"]{background-image:url(knowledge-still.svg)}}
+
+[data-hh-map="network"]{background-image:url(network.svg)}
+@media (prefers-reduced-motion:reduce){[data-hh-map="network"]{background-image:url(network-still.svg)}}
+
+[data-hh-map="venture-building"]{background-image:url(venture-building.svg)}
+@media (prefers-reduced-motion:reduce){[data-hh-map="venture-building"]{background-image:url(venture-building-still.svg)}}
